@@ -9,12 +9,304 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
 </head>
-<body>
-  <div class="app-root">
-    <!-- Ambient Animated Background -->
-    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
-    <div id="ambient-glow" class="ambient-glow" aria-hidden="true"></div>
+<body class="intro-active">
+  <!-- Ambient Animated Background (shared across Intro & Workspace) -->
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <div id="ambient-glow" class="ambient-glow" aria-hidden="true"></div>
 
+  <!-- Premium Welcome & Introduction Experience -->
+  <div id="intro-experience" class="intro-experience">
+    <nav class="intro-nav">
+      <div class="intro-nav-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+              <rect x="2" y="2" width="24" height="24" rx="7" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M9 8v12M9 12h6M9 18h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="17" cy="12" r="2" fill="currentColor"/>
+              <circle cx="19" cy="18" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Directory Structure</span>
+            <span class="brand-subtitle">OS Tree Simulation</span>
+          </div>
+        </div>
+
+        <div class="intro-nav-links">
+          <a href="#intro-understanding" class="intro-link">Hierarchy</a>
+          <a href="#intro-operations" class="intro-link">Operations</a>
+          <a href="#intro-workflow" class="intro-link">Workflow</a>
+          <a href="#intro-objective" class="intro-link">Objective</a>
+        </div>
+
+        <div class="intro-nav-actions">
+          <button id="btn-intro-theme" class="icon-btn" aria-label="Toggle light/dark theme" title="Toggle theme">
+            <svg class="intro-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg class="intro-moon hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button id="btn-nav-launch" class="btn btn-primary btn-sm">Explore Workspace</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Section 01: Welcome / Hero -->
+    <section id="intro-hero" class="intro-hero">
+      <div class="intro-container hero-content">
+        <div class="hero-eyebrow hero-stagger-1">
+          <span class="status-dot"></span>
+          <span class="mono-text">OPERATING SYSTEMS · TREE-STRUCTURED FILE SYSTEM</span>
+        </div>
+        <h1 class="hero-title hero-stagger-2">Directory Management System</h1>
+        <p class="hero-subtitle hero-stagger-3">
+          Explore how files and directories are organized, structured and managed through a hierarchical file system.
+        </p>
+        <p class="hero-description hero-stagger-4">
+          Interact with a live, persistent server-side workspace—create nested directories, inspect paths, edit text files, and execute recursive tree operations in real time.
+        </p>
+        <div class="hero-cta-group hero-stagger-5">
+          <button id="btn-hero-explore" class="btn btn-primary btn-lg">
+            <span>Explore Workspace</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+          <a href="#intro-understanding" class="btn btn-secondary btn-lg">Learn How It Works</a>
+        </div>
+      </div>
+
+      <a href="#intro-understanding" class="scroll-indicator" aria-label="Scroll to learn more">
+        <span class="scroll-label mono-text">SCROLL</span>
+        <span class="scroll-mouse">
+          <span class="scroll-wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- Section 02: Understanding Directory Management -->
+    <section id="intro-understanding" class="intro-section">
+      <div class="intro-container split-grid">
+        <div class="section-copy" data-reveal>
+          <span class="section-tag mono-text">02 · CONCEPTS</span>
+          <h2 class="section-heading">Understanding Directory Management</h2>
+          <p class="section-lead">
+            In an Operating System, a <strong>directory</strong> acts as a structured symbol table that maps human-readable names to file entries and nested subdirectories.
+          </p>
+          <div class="concept-points">
+            <div class="concept-point">
+              <div class="concept-dot"></div>
+              <div>
+                <h3>Tree-Structured Hierarchy</h3>
+                <p>Every file and folder descends from a single <code>Root</code> node, giving each item an unambiguous path name and eliminating naming collisions across branches.</p>
+              </div>
+            </div>
+            <div class="concept-point">
+              <div class="concept-dot"></div>
+              <div>
+                <h3>Organized Grouping &amp; Traversal</h3>
+                <p>Users can group related files into logical branches and subdirectories of arbitrary depth, enabling fast lookup, isolation, and bulk operations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Tree Illustration -->
+        <div class="tree-demo-card" data-reveal>
+          <div class="tree-demo-header">
+            <span class="mono-text">TREE HIERARCHY PREVIEW</span>
+            <button id="btn-replay-tree" class="btn btn-ghost btn-sm" title="Replay tree animation">Replay</button>
+          </div>
+          <div id="intro-tree-diagram" class="intro-tree-diagram">
+            <div class="itree-node itree-root" style="--seq: 0">
+              <span class="itree-badge dir">Root</span>
+              <span class="itree-meta mono-text">/</span>
+            </div>
+
+            <div class="itree-branch-group" style="--seq: 1">
+              <div class="itree-node itree-dir-toggle" data-branch="branch-a" role="button" tabindex="0" aria-expanded="true">
+                <span class="itree-connector">├──</span>
+                <span class="itree-badge dir">Directory A</span>
+                <span class="itree-chevron">▾</span>
+              </div>
+              <div id="branch-a" class="itree-subbranch">
+                <div class="itree-node" style="--seq: 2">
+                  <span class="itree-connector">│&nbsp;&nbsp;&nbsp;├──</span>
+                  <span class="itree-badge dir subtle">Subdirectory A1</span>
+                </div>
+                <div class="itree-node" style="--seq: 3">
+                  <span class="itree-connector">│&nbsp;&nbsp;&nbsp;└──</span>
+                  <span class="itree-badge file">File A</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="itree-branch-group" style="--seq: 4">
+              <div class="itree-node itree-dir-toggle" data-branch="branch-b" role="button" tabindex="0" aria-expanded="true">
+                <span class="itree-connector">└──</span>
+                <span class="itree-badge dir">Directory B</span>
+                <span class="itree-chevron">▾</span>
+              </div>
+              <div id="branch-b" class="itree-subbranch">
+                <div class="itree-node" style="--seq: 5">
+                  <span class="itree-connector">&nbsp;&nbsp;&nbsp;&nbsp;└──</span>
+                  <span class="itree-badge file">File B</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Available Operations -->
+    <section id="intro-operations" class="intro-section">
+      <div class="intro-container">
+        <div class="section-header-center" data-reveal>
+          <span class="section-tag mono-text">03 · CAPABILITIES</span>
+          <h2 class="section-heading">Available Operations</h2>
+          <p class="section-lead">Every action in the simulation executes against real server-side filesystem operations.</p>
+        </div>
+
+        <div class="ops-grid">
+          <article class="ops-card" data-reveal style="--stagger: 0ms">
+            <div class="ops-card-icon is-dir">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <h3>Directory Management</h3>
+            <p class="ops-desc">Construct, reorganize, and duplicate nested folder branches while protecting the root node.</p>
+            <ul class="ops-list">
+              <li>Create directory &amp; nested subdirectory</li>
+              <li>Rename directory preserving contents</li>
+              <li>Delete directory recursively</li>
+              <li>Copy directory subtree recursively</li>
+              <li>Move directory with cycle prevention</li>
+            </ul>
+          </article>
+
+          <article class="ops-card" data-reveal style="--stagger: 90ms">
+            <div class="ops-card-icon is-file">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </div>
+            <h3>File Management</h3>
+            <p class="ops-desc">Manage individual files across branches with name validation and smart conflict handling.</p>
+            <ul class="ops-list">
+              <li>Create file with extension validation</li>
+              <li>Rename file preserving content</li>
+              <li>Delete file with confirmation</li>
+              <li>Edit file in built-in editor</li>
+              <li>Copy file with auto <code>(copy)</code> naming</li>
+              <li>Move file between directories</li>
+            </ul>
+          </article>
+
+          <article class="ops-card" data-reveal style="--stagger: 180ms">
+            <div class="ops-card-icon is-content">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 3h5v5" />
+                <path d="M4 20L21 3" />
+                <path d="M21 16v5h-5" />
+                <path d="M15 15l6 6" />
+              </svg>
+            </div>
+            <h3>File Content Management</h3>
+            <p class="ops-desc">Inspect, modify, and transfer text data between files without losing source or destination files.</p>
+            <ul class="ops-list">
+              <li>Live Saved / Unsaved status tracking</li>
+              <li>Line, character &amp; byte metrics</li>
+              <li>Transfer content: <strong>Append</strong> mode</li>
+              <li>Transfer content: <strong>Replace</strong> mode (confirmed)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: How the System Works -->
+    <section id="intro-workflow" class="intro-section">
+      <div class="intro-container">
+        <div class="section-header-center" data-reveal>
+          <span class="section-tag mono-text">04 · WORKFLOW</span>
+          <h2 class="section-heading">How the System Works</h2>
+          <p class="section-lead">Navigate the hierarchy, target any node, and apply persistent operations in three steps.</p>
+        </div>
+
+        <div class="workflow-track" data-reveal>
+          <div class="workflow-line" aria-hidden="true"></div>
+
+          <div class="workflow-step" style="--stagger: 0ms">
+            <div class="step-num mono-text">01</div>
+            <h3>Browse</h3>
+            <p>Explore the hierarchical directory tree in the sidebar or navigate through breadcrumbs.</p>
+          </div>
+
+          <div class="workflow-step" style="--stagger: 120ms">
+            <div class="step-num mono-text">02</div>
+            <h3>Select</h3>
+            <p>Choose the file or directory you want to manage via single-click, double-click, or context menu.</p>
+          </div>
+
+          <div class="workflow-step" style="--stagger: 240ms">
+            <div class="step-num mono-text">03</div>
+            <h3>Manage</h3>
+            <p>Perform the required operation—updates persist immediately to the server workspace.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Project Objective -->
+    <section id="intro-objective" class="intro-section">
+      <div class="intro-container">
+        <div class="objective-card" data-reveal>
+          <span class="section-tag mono-text">05 · PROJECT OBJECTIVE</span>
+          <h2 class="section-heading">Bridging OS Theory &amp; Practice</h2>
+          <p class="objective-text">
+            This application demonstrates the core principles of tree-based directory organization and file-system management operations in Operating Systems. Instead of static diagrams, every action executes real asynchronous filesystem calls inside an isolated server workspace—giving students and instructors a practical, persistent model of how hierarchical storage behaves.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Launch Workspace -->
+    <section id="intro-launch" class="intro-section intro-launch-section">
+      <div class="intro-container">
+        <div class="launch-card" data-reveal>
+          <span class="section-tag mono-text">06 · INTERACTIVE SIMULATION</span>
+          <h2 class="launch-title">Ready to Explore?</h2>
+          <p class="launch-desc">
+            Experience hierarchical file and directory management through an interactive simulation.
+          </p>
+          <button id="btn-final-launch" class="btn btn-primary btn-lg">
+            <span>Launch Directory Manager</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="app-root" class="app-root workspace-hidden">
     <!-- Top Header -->
     <header class="app-header">
       <div class="header-left">
@@ -57,6 +349,10 @@
           <span class="status-dot"></span>
           <span class="mono-text">storage/workspace</span>
         </div>
+
+        <button id="btn-back-intro" class="btn btn-ghost btn-sm" title="Return to introduction overview">
+          <span>Overview</span>
+        </button>
 
         <button id="btn-header-transfer" class="btn btn-secondary btn-sm" title="Transfer content between files">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

@@ -183,6 +183,8 @@
     localStorage.setItem('dss_theme', theme);
     el.themeIconSun.classList.toggle('hidden', theme === 'light');
     el.themeIconMoon.classList.toggle('hidden', theme === 'dark');
+    document.querySelectorAll('.intro-sun').forEach((n) => n.classList.toggle('hidden', theme === 'light'));
+    document.querySelectorAll('.intro-moon').forEach((n) => n.classList.toggle('hidden', theme === 'dark'));
   }
 
   function applyViewMode(mode) {
@@ -1591,6 +1593,98 @@
     });
   }
 
+  // Introduction Experience Controller
+  function initIntroductionExperience() {
+    const introEl = document.getElementById('intro-experience');
+    const appRoot = document.getElementById('app-root');
+    const treeDiagram = document.getElementById('intro-tree-diagram');
+    const btnReplayTree = document.getElementById('btn-replay-tree');
+    const btnIntroTheme = document.getElementById('btn-intro-theme');
+    const btnBackIntro = document.getElementById('btn-back-intro');
+
+    if (!introEl || !appRoot) return;
+
+    function launchWorkspace() {
+      if (introEl.classList.contains('leaving') || introEl.classList.contains('hidden')) return;
+      introEl.classList.add('leaving');
+      setTimeout(() => {
+        introEl.classList.add('hidden');
+        introEl.classList.remove('leaving');
+        document.body.classList.remove('intro-active');
+        appRoot.classList.remove('workspace-hidden');
+        appRoot.classList.add('workspace-entering');
+        window.scrollTo(0, 0);
+        setTimeout(() => appRoot.classList.remove('workspace-entering'), 500);
+      }, 380);
+    }
+
+    function returnToIntro() {
+      appRoot.classList.add('workspace-hidden');
+      document.body.classList.add('intro-active');
+      introEl.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    ['btn-nav-launch', 'btn-hero-explore', 'btn-final-launch'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('click', launchWorkspace);
+    });
+
+    btnBackIntro?.addEventListener('click', returnToIntro);
+    btnIntroTheme?.addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    // Interactive tree preview branch toggles
+    document.querySelectorAll('.itree-dir-toggle').forEach((toggle) => {
+      const handleToggle = () => {
+        const targetId = toggle.dataset.branch;
+        const subbranch = targetId ? document.getElementById(targetId) : null;
+        if (!subbranch) return;
+        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isExpanded));
+        subbranch.classList.toggle('collapsed', isExpanded);
+      };
+      toggle.addEventListener('click', handleToggle);
+      toggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleToggle();
+        }
+      });
+    });
+
+    function triggerTreeAnimation() {
+      if (!treeDiagram) return;
+      treeDiagram.classList.remove('animate-tree');
+      void treeDiagram.offsetWidth;
+      treeDiagram.classList.add('animate-tree');
+    }
+
+    btnReplayTree?.addEventListener('click', triggerTreeAnimation);
+
+    // Scroll Reveal Observer
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach((node) => node.classList.add('in-view'));
+      triggerTreeAnimation();
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in-view');
+        if (treeDiagram && entry.target.contains(treeDiagram)) {
+          triggerTreeAnimation();
+        }
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.14 });
+
+    revealEls.forEach((node) => observer.observe(node));
+  }
+
   // Initialize
   if (window.innerWidth <= 1080) {
     el.propertiesPanel.classList.add('collapsed');
@@ -1600,5 +1694,6 @@
   bindEvents();
   initButtonRipples();
   initAmbientBackground();
+  initIntroductionExperience();
   loadAll('');
 })();
